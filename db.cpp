@@ -4,6 +4,7 @@
 #include "StdAfx.h"
 #include "Utils.h"
 #include "NSession.h"
+#include "carbon_db_version.h"
 
 #include <Blue.h>
 
@@ -39,6 +40,9 @@ PyObject* BlueClientStart( HINSTANCE instance )
         return nullptr;
 
 	INSERT("NSession", NSession::GetType());
+
+	if (PyModule_AddStringConstant(module, "__version__", CARBON_DB_VERSION) < 0)
+		return nullptr;
 	return module;
 }
 

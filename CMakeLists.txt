@@ -9,6 +9,7 @@ endif()
 include(cmake/CcpGlobalSettings.cmake)
 include(cmake/CcpTargetConfigurations.cmake)
 include(cmake/CcpPackageConfigHelpers.cmake)
+include(cmake/CcpVersionInfo.cmake)
 
 ccp_add_library(db SHARED
         BlockAllocator.cpp
@@ -70,6 +71,8 @@ target_link_libraries(db PRIVATE Blue libuv::uv msoledbsql version)
 
 target_compile_definitions(db PRIVATE _SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS)
 set_target_properties(db PROPERTIES OUTPUT_NAME "_db")
+ccp_add_version_header(db NAME db)
+list(APPEND PUBLIC_HEADER_FILES ${CARBON_DB_VERSION_HEADER})
 
 if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
     option(BUILD_TESTING "Build tests. Enabled by default." ON)
